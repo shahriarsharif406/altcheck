@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AltCheck: does your chart description tell the truth?</title>
+<meta name="description" content="Paste a chart's data and its alt text. AltCheck shows what a screen-reader user is told wrongly, and what they never hear.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">AltCheck</p>
+  <h1>Your chart has a description.<br><em>Is it true?</em></h1>
+  <p class="lead">A blind reader cannot see the chart to catch a mistake. AltCheck compares the alt text with the data and shows what is wrong and what is missing.</p>
+  <div class="samples" role="group" aria-label="Examples">
+    <button type="button" data-s="0">Try: sounds right, is wrong</button>
+    <button type="button" data-s="1">Try: true but empty</button>
+    <button type="button" data-s="2">Try: a good one</button>
+  </div>
+</header>
+<main>
+  <section class="stage" aria-label="Chart">
+    <svg id="scene" viewBox="0 0 960 440" role="img" aria-labelledby="sceneTitle"><title id="sceneTitle">3D bar chart of your data</title></svg>
+    <ul class="legend">
+      <li><i class="k heard"></i>Listener is told</li>
+      <li><i class="k wrong"></i>Told wrongly</li>
+      <li><i class="k silent"></i>Never heard</li>
+    </ul>
+    <div class="score" aria-live="polite"><b id="told">0/0</b><span>key facts reach the listener</span></div>
+  </section>
+
+  <section class="inputs">
+    <label>Chart data <small>one "label, value" per line; first line may be a header</small>
+      <textarea id="data" rows="8" spellcheck="false"></textarea></label>
+    <label>Alt text <small>the description a screen reader speaks (English)</small>
+      <textarea id="alt" rows="8"></textarea></label>
+    <div class="actions">
+      <button type="button" id="run" class="primary">Check the description</button>
+      <button type="button" id="hear">▶ Hear what they hear</button>
+    </div>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div><h2>What it says</h2><ol id="claims"></ol></div>
+    <div><h2>What they never hear</h2><ul id="missing"></ul></div>
+  </section>
+
+  <section class="fix">
+    <h2>A description built from the data</h2>
+    <p id="suggestion"></p>
+    <button type="button" id="use">Use this and check again</button>
+    <button type="button" id="copy">Copy</button>
+  </section>
+
+  <section class="how">
+    <h2>How it works, and where it stops</h2>
+    <p>Fixed rules in your browser read each statement (values, highest and lowest, rises and falls, percentages, comparisons, totals and averages) and recompute it from your rows. No AI model, nothing is uploaded.</p>
+    <p>It reads one data series of up to 40 rows and plain English. A statement it cannot read is marked "check by hand", never passed. It does not judge tone, context or whether the chart itself is fair, and it does not replace testing with screen-reader users.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
